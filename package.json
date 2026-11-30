@@ -1,0 +1,53 @@
+{
+  "name": "frontdesk-ai",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "next build",
+    "start": "tsx server.ts --production",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && npm run test:unit",
+    "check:nova": "node --env-file=.env.local scripts/check-nova-sonic.mjs",
+    "test:unit": "tsx scripts/knowledge-test.ts && tsx scripts/booking-rules-test.ts && tsx scripts/barge-in-test.ts",
+    "test:knowledge": "tsx scripts/knowledge-test.ts",
+    "test:verbosity": "node scripts/voice-verbosity.mjs http://localhost:3000",
+    "test:api": "node scripts/api-test.mjs http://localhost:3000",
+    "test:voice": "node scripts/voice-test.mjs http://localhost:3000",
+    "test:security": "node scripts/security-test.mjs http://localhost:3000"
+  },
+  "dependencies": {
+    "@ai-sdk/amazon-bedrock": "^5.0.150",
+    "@ai-sdk/react": "^4.0.189",
+    "@aws-sdk/client-bedrock-runtime": "^3.1179.0",
+    "@smithy/node-http-handler": "^4.14.2",
+    "ai": "^7.0.184",
+    "clsx": "^2.1.1",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.84.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "tailwind-merge": "^3.7.1",
+    "tsx": "^4.23.15",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/ws": "^8.18.2",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
